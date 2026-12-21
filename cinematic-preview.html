@@ -24,17 +24,60 @@ footer{padding:32px var(--gutter);display:flex;justify-content:space-between;ali
 @media(min-width:950px){.hero-copy{position:sticky;top:74px;max-height:calc(100svh - 74px)}.scene-copy{position:sticky;top:140px}}
 @media(max-width:760px){header{height:64px;gap:12px}.navigation{gap:20px}.mobile-menu{display:block}.navigation{display:none;position:absolute;top:63px;left:0;right:0;background:var(--paper);padding:14px var(--gutter) 26px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navigation.open{display:flex}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:54px var(--gutter) 35px}.film-stage{padding:0 12px}.film-stage video{height:auto;max-height:75svh;min-height:300px;aspect-ratio:4/5}.lead,.journal{grid-template-columns:1fr}.scene,.scene:nth-child(even){grid-template-columns:1fr;gap:25px}.scene:nth-child(even) .scene-image{order:0}.sequence{padding-bottom:60px}.archive{grid-template-columns:1fr}.archive img{min-height:0}.archive-copy{padding:50px var(--gutter)}footer{align-items:flex-start;flex-direction:column}html{scroll-padding-top:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Scroll-controlled films keep the existing editorial composition. */
+:root{--header-height:74px}
+.scroll-track{position:relative}
+.scroll-track[data-scroll-enabled="true"]{height:calc(270svh - var(--header-height))}
+.scroll-track[data-scroll-enabled="true"]>.hero{position:sticky;top:var(--header-height);height:calc(100svh - var(--header-height));min-height:0;overflow:hidden}
+.scroll-track[data-scroll-enabled="true"] .hero-copy{position:relative;top:auto;max-height:none}
+.scroll-track[data-scroll-enabled="true"] .film-stage video{height:min(calc(100svh - var(--header-height) - 50px),740px);min-height:0;max-height:100%;width:100%;object-fit:contain}
+.scrub-ui{width:100%;max-width:330px;margin-top:30px}
+.scrub-help{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c5d4ce;font-size:12px;margin:0 0 8px;letter-spacing:.03em}
+.scrub-help .scrub-percent{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrub-progress{appearance:none;display:block;width:100%;border:0;height:2px;background:#54605b;accent-color:var(--accent);border-radius:0}
+.scrub-progress::-webkit-progress-bar{background:#54605b}
+.scrub-progress::-webkit-progress-value{background:var(--accent)}
+.scrub-progress::-moz-progress-bar{background:var(--accent)}
+.scrub-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.scrub-controls button{font:inherit;font-size:12px;border:0;border-bottom:1px solid #a7ccc2;background:transparent;color:var(--paper);padding:4px 0;cursor:pointer;text-align:left}
+.scrub-controls button:hover{color:var(--accent)}
+.scrub-chapter{font-size:12px;color:var(--accent);letter-spacing:.04em}
+.scrub-ui[hidden]{display:none}
+@media(min-width:761px) and (max-height:820px){
+.scroll-track[data-scroll-enabled="true"] .hero-copy{padding-block:26px}
+.scroll-track[data-scroll-enabled="true"] .hero-copy h1{margin-bottom:18px}
+.scroll-track[data-scroll-enabled="true"] .hero-copy .intro{margin-bottom:20px}
+}
+@media(max-width:760px){
+:root{--header-height:64px}
+.scroll-track[data-scroll-enabled="true"]>.hero{grid-template-rows:auto minmax(0,1fr)}
+.scroll-track[data-scroll-enabled="true"] .hero-copy{padding:18px var(--gutter) 17px}
+.scroll-track[data-scroll-enabled="true"] .hero-copy .kicker{margin:0 0 7px;font-size:10px}
+.scroll-track[data-scroll-enabled="true"] .hero-copy h1{font-size:clamp(29px,8.2vw,43px);margin-bottom:8px;line-height:1.04}
+.scroll-track[data-scroll-enabled="true"] .hero-copy .intro{font-size:14px;line-height:1.4;margin-bottom:12px;max-width:42ch}
+.scroll-track[data-scroll-enabled="true"] .hero-copy .link{font-size:12px;padding-bottom:3px}
+.scroll-track[data-scroll-enabled="true"] .scrub-ui{margin-top:14px}
+.scroll-track[data-scroll-enabled="true"] .scrub-controls{margin-top:6px}
+.scroll-track[data-scroll-enabled="true"] .film-stage{min-height:0;padding:4px 12px 12px}
+.scroll-track[data-scroll-enabled="true"] .film-stage video{height:100%;min-height:0;max-height:100%;aspect-ratio:auto}
+}
+@media(prefers-reduced-motion:reduce),(max-height:620px){
+.scroll-track[data-scroll-enabled="true"]{height:auto}
+.scroll-track[data-scroll-enabled="true"]>.hero{position:relative;top:0;height:auto;min-height:0;overflow:visible}
+.scroll-track[data-scroll-enabled="true"] .film-stage video{height:auto;max-height:75svh;min-height:0}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header><a class="logo" href="#main" aria-label="Mindstream Start">MINDSTREAM</a><button type="button" class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menü <span aria-hidden="true">☰</span></button><nav class="navigation" id="navigation" aria-label="Hauptnavigation"><a href="#stories">Stories</a><a href="#mindspace">Mindspace</a><a href="#archiv">Archiv</a><a href="#mindsource">Mindsource</a></nav></header>
 <main id="main">
-<!-- STORY-VORLAGE: Für jeden neuen Beitrag einen article.hero mit eigener ID, Datum, Titel, kurzem Text und video[data-story-video] ergänzen. src muss auf dessen Originalfilm zeigen. -->
-<article class="hero" id="stories" aria-labelledby="story-title">
-<div class="hero-copy"><p class="kicker"><time datetime="2026-12-11">11. Dezember 2026</time> · Filmgeschichte</p><h1 id="story-title">Social<br>Engineering.</h1><p class="intro">Phenya und Marlow im Empörungskreislauf. Eine Geschichte über Manipulation, Aufmerksamkeit und die Frage, wer eigentlich die Kontrolle behält.</p><a class="link" href="https://phantomyagracefull.github.io/MindSource/ausgabe-005.html">Begleitenden Artikel lesen <span aria-hidden="true">↗</span></a></div>
-<div class="film-stage"><video data-story-video src="SE.mp4" controls muted playsinline loop preload="metadata" aria-label="Originalfilm Social Engineering"></video><div class="media-error" role="status">Der Originalfilm konnte hier nicht geladen werden.<a href="SE.mp4">Film direkt öffnen ↗</a></div></div>
-</article>
+<!-- STORY-VORLAGE: Für jeden neuen Film den vollständigen section[data-scroll-story]-Block mit eigener ID, Datum, Titel, kurzer Geschichte und video[data-story-video] ergänzen. src muss auf dessen Originalfilm zeigen. Die Scroll-Steuerung wird je Abschnitt automatisch eingerichtet. -->
+<section class="scroll-track" id="stories" data-scroll-story aria-label="Scroll-Filmgeschichte Social Engineering"><article class="hero" aria-labelledby="story-title">
+<div class="hero-copy"><p class="kicker"><time datetime="2026-12-11">11. Dezember 2026</time> · Filmgeschichte</p><h1 id="story-title">Social<br>Engineering.</h1><p class="intro">Phenya und Marlow im Empörungskreislauf. Eine Geschichte über Manipulation, Aufmerksamkeit und die Frage, wer eigentlich die Kontrolle behält.</p><a class="link" href="https://phantomyagracefull.github.io/MindSource/ausgabe-005.html">Begleitenden Artikel lesen <span aria-hidden="true">↗</span></a><div class="scrub-ui" hidden><p class="scrub-help"><span>Scrollen, um den Film zu steuern</span><span class="scrub-percent" aria-hidden="true">0 %</span></p><progress class="scrub-progress" max="100" value="0" aria-label="Filmfortschritt"></progress><div class="scrub-controls"><span class="scrub-chapter" aria-hidden="true">Aufmerksamkeit</span><button type="button" class="scrub-toggle" aria-pressed="false">Film abspielen</button></div></div></div>
+<div class="film-stage"><video data-story-video src="SE.mp4" controls muted playsinline preload="auto" aria-label="Originalfilm Social Engineering"></video><div class="media-error" role="status">Der Originalfilm konnte hier nicht geladen werden.<a href="SE.mp4">Film direkt öffnen ↗</a></div></div>
+</article></section>
 <section id="mindspace" aria-labelledby="mindspace-title"><div class="lead"><div><p class="kicker">Mindspace · Bildgeschichte</p><h2 id="mindspace-title">Ein Signal aus dem Hafen.</h2></div><p>Drei Szenen aus der Welt von Phenya und Marlow. Vom ersten Signal auf dem Röhrenfernseher bis zur Projektion im White Room.</p></div>
 <div class="sequence">
 <article class="scene" id="wohnnische"><figure class="scene-image"><img data-asset="living" alt="Phenya und Marlow sitzen auf dem Ledersofa. Im Vordergrund steht der Röhrenfernseher." loading="lazy"></figure><div class="scene-copy"><p class="kicker">Wohnnische</p><h3>Ein Signal aus dem Hafen</h3><p>Der Fernseher springt an. Phenya erkennt im Rauschen für einen Moment die Umrisse eines Krans.</p></div></article>
@@ -53,22 +96,63 @@ const menu=document.querySelector('.mobile-menu'),navigation=document.querySelec
 menu.addEventListener('click',()=>{let open=navigation.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 navigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navigation.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const players=[...document.querySelectorAll('video[data-story-video]')];
-const visibility=new Map();
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(({target,isIntersecting,intersectionRatio})=>visibility.set(target,isIntersecting&&intersectionRatio>=.38));
- players.forEach(video=>{
-  if(visibility.get(video)&&!motion.matches&&!video.dataset.userPaused){if(video.paused){video.muted=true;video.play().catch(()=>{});}}
-  else if(!video.paused){video.dataset.autoPause='true';video.pause();}
+const shortScreen=matchMedia('(max-height:620px)');
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+const scrollStories=[...document.querySelectorAll('[data-scroll-story]')].map(track=>{
+ const hero=track.querySelector('.hero'),video=track.querySelector('video[data-story-video]');
+ const ui=track.querySelector('.scrub-ui'),button=track.querySelector('.scrub-toggle');
+ const help=track.querySelector('.scrub-help span');
+ const progress=track.querySelector('.scrub-progress'),percent=track.querySelector('.scrub-percent'),chapter=track.querySelector('.scrub-chapter');
+ let mode='scroll',enabled=false,frame=0,broken=false;
+ const labels=['Aufmerksamkeit','Empörung','Kontrolle'];
+ function update(){
+  frame=0;
+  if(!enabled)return;
+  const header=document.querySelector('header').getBoundingClientRect().height;
+  const distance=Math.max(1,track.offsetHeight-hero.offsetHeight);
+  const position=clamp((header-track.getBoundingClientRect().top)/distance,0,1);
+  if(mode==='scroll'){
+   const percentValue=Math.round(position*100);
+   progress.value=percentValue;
+   percent.textContent=percentValue+' %';
+   chapter.textContent=labels[Math.min(labels.length-1,Math.floor(position*labels.length))];
+   if(video.readyState>=1&&Number.isFinite(video.duration)&&video.duration>0&&!video.seeking){
+    const target=Math.min(Math.max(0,video.duration-.045),position*video.duration);
+    if(Math.abs(video.currentTime-target)>.025)video.currentTime=target;
+   }
+  }else if(video.readyState>=1&&Number.isFinite(video.duration)&&video.duration>0){
+   const value=Math.round(video.currentTime/video.duration*100);progress.value=value;percent.textContent=value+' %';chapter.textContent='';
+  }
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+ function configure(){
+  enabled=!motion.matches&&!shortScreen.matches&&!broken;
+  track.dataset.scrollEnabled=String(enabled);
+  ui.hidden=!enabled;
+  if(!enabled){mode='play';video.controls=true;video.pause();button.setAttribute('aria-pressed','false');}
+  else {mode='scroll';video.pause();video.muted=true;video.controls=false;button.textContent='Film abspielen';help.textContent='Scrollen, um den Film zu steuern';button.setAttribute('aria-pressed','false');schedule();}
+ }
+ button.addEventListener('click',()=>{
+  if(!enabled)return;
+  if(mode==='scroll'){
+   mode='play';video.controls=true;button.textContent='Scroll-Steuerung';help.textContent='Normale Filmwiedergabe';button.setAttribute('aria-pressed','true');if(video.ended||video.currentTime>=video.duration-.1)video.currentTime=0;video.play().catch(()=>{});
+  }else{
+   mode='scroll';video.pause();video.muted=true;video.controls=false;button.textContent='Film abspielen';button.setAttribute('aria-pressed','false');schedule();
+  }
  });
-},{threshold:[0,.38,.8]});
-players.forEach(video=>{
- video.addEventListener('error',()=>video.closest('.film-stage').classList.add('failed'));
- video.addEventListener('pause',()=>{if(video.dataset.autoPause){delete video.dataset.autoPause;}else if(visibility.get(video)&&!video.ended){video.dataset.userPaused='true';}});
- video.addEventListener('play',()=>{delete video.dataset.userPaused;});
- observer.observe(video);
+ video.addEventListener('loadedmetadata',schedule);
+ video.addEventListener('seeked',schedule);
+ video.addEventListener('timeupdate',()=>{if(mode==='play')schedule()});
+ video.addEventListener('error',()=>{broken=true;track.querySelector('.film-stage').classList.add('failed');configure();});
+ const visibility=new IntersectionObserver(entries=>{if(entries.some(e=>!e.isIntersecting)&&!video.paused)video.pause()},{threshold:0});
+ visibility.observe(hero);
+ configure();
+ return {schedule,configure,video};
 });
-motion.addEventListener?.('change',()=>{if(motion.matches)players.forEach(v=>{if(!v.paused){v.dataset.autoPause='true';v.pause()}})});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)players.forEach(v=>{if(!v.paused){v.dataset.autoPause='true';v.pause()}})});
+addEventListener('scroll',()=>scrollStories.forEach(s=>s.schedule()),{passive:true});
+addEventListener('resize',()=>scrollStories.forEach(s=>s.schedule()),{passive:true});
+motion.addEventListener?.('change',()=>scrollStories.forEach(s=>s.configure()));
+shortScreen.addEventListener?.('change',()=>scrollStories.forEach(s=>s.configure()));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)scrollStories.forEach(s=>s.video.pause())});
 </script>
 </body></html>
