@@ -78,6 +78,13 @@ footer{padding:32px var(--gutter);display:flex;justify-content:space-between;ali
 @media(min-width:761px) and (max-height:820px){#metamorphosis .hero-copy{padding-block:20px}#metamorphosis .kicker{margin-bottom:14px}#metamorphosis .intro{margin-bottom:14px}#metamorphosis .scrub-ui{margin-top:16px}}
 @media(max-width:760px){#metamorphosis-title{font-size:clamp(29px,7vw,43px)}#metamorphosis .intro{margin-bottom:8px}.story-quote blockquote{font-size:13px;line-height:1.35;margin-bottom:3px}.story-quote figcaption{font-size:10px}#metamorphosis .scrub-ui{margin-top:10px}}
 .projection-link{margin-top:22px}
+/* Metamorphosis: only the literary quote and the film. */
+#metamorphosis .story-quote{max-width:28ch;padding:0;border:0}
+#metamorphosis .story-quote blockquote{font-size:clamp(23px,3vw,42px);line-height:1.2;margin-bottom:16px;letter-spacing:-.02em}
+#metamorphosis .story-quote figcaption{font-size:12px}
+#metamorphosis .scrub-chapter{display:none}
+#metamorphosis .scrub-controls{justify-content:flex-end}
+@media(max-width:760px){#metamorphosis .story-quote blockquote{font-size:clamp(20px,5.3vw,27px);line-height:1.2;margin-bottom:7px}#metamorphosis .story-quote figcaption{font-size:10px}}
 </style>
 </head>
 <body>
@@ -94,10 +101,10 @@ footer{padding:32px var(--gutter);display:flex;justify-content:space-between;ali
 <div class="sequence">
 <article class="scene" id="wohnnische"><figure class="scene-image"><img data-asset="living" alt="Phenya und Marlow sitzen auf dem Ledersofa. Im Vordergrund steht der Röhrenfernseher." loading="lazy"></figure><div class="scene-copy"><p class="kicker">Wohnnische</p><h3>Ein Signal aus dem Hafen</h3><p>Der Fernseher springt an. Phenya erkennt im Rauschen für einen Moment die Umrisse eines Krans.</p></div></article>
 <article class="scene" id="aktionszentrale"><figure class="scene-image"><img data-asset="control" alt="Phenya und Marlow am runden Tisch zwischen Röhrenmonitoren und Bar." loading="lazy"></figure><div class="scene-copy"><p class="kicker">Aktionszentrale</p><h3>Am runden Tisch</h3><p>Marlow hält das Bild an. Zwischen den Störstreifen tauchen die Kanten eines Hafenbeckens auf.</p></div></article>
-<article class="scene" id="white-room"><figure class="scene-image"><img data-asset="white" alt="Eine cyanfarbene Hafenkarte schwebt im weißen Raum." loading="lazy"></figure><div class="scene-copy"><p class="kicker">White Room</p><h3>Die Projektion</h3><p>Im White Room lässt Marlow die Hafenkarte erscheinen. Phenya zeigt auf den Kai, an dem das Signal abreißt.</p><a class="link projection-link" href="#metamorphosis">Metamorphosis ansehen <span aria-hidden="true">↓</span></a></div></article>
+<article class="scene" id="white-room"><figure class="scene-image"><img data-asset="white" alt="Eine cyanfarbene Hafenkarte schwebt im weißen Raum." loading="lazy"></figure><div class="scene-copy"><p class="kicker">White Room</p><h3>Die Projektion</h3><p>Im White Room lässt Marlow die Hafenkarte erscheinen. Phenya zeigt auf den Kai, an dem das Signal abreißt.</p></div></article>
 </div>
-<section class="scroll-track" id="metamorphosis" data-scroll-story data-chapters="Scan|Analyse|Aktivierung|Kontrollverlust" aria-label="Scroll-Filmgeschichte Metamorphosis"><article class="hero" aria-labelledby="metamorphosis-title">
-<div class="hero-copy"><p class="kicker"><time datetime="2026-12-21">21. Dezember 2026</time> · White Room</p><h1 id="metamorphosis-title">Metamorphosis.</h1><p class="intro">Im White Room lässt die Projektion Phenya und Marlow ihre eigenen Körper neu entwerfen. Doch die perfekten Doppelgänger fallen zusammen wie Marionetten, deren Fäden durchschnitten wurden. Die beiden wenden sich ab.</p>
+<section class="scroll-track" id="metamorphosis" data-scroll-story data-chapters="Scan|Analyse|Aktivierung|Kontrollverlust" aria-label="Scroll-Filmgeschichte Metamorphosis"><article class="hero" aria-label="Metamorphosis">
+<div class="hero-copy">
 <figure class="story-quote"><blockquote lang="fr">« Je hais le mouvement qui déplace les lignes »</blockquote><figcaption>Charles Baudelaire · <a href="https://fr.wikisource.org/wiki/Les_Fleurs_du_mal/1861/La_Beaut%C3%A9" target="_blank" rel="noopener noreferrer">La Beauté</a> (1861)</figcaption></figure>
 <div class="scrub-ui" hidden><p class="scrub-help"><span>Scrollen, um den Film zu steuern</span><span class="scrub-percent" aria-hidden="true">0 %</span></p><progress class="scrub-progress" max="100" value="0" aria-label="Filmfortschritt"></progress><div class="scrub-controls"><span class="scrub-chapter" aria-hidden="true">Scan</span><button type="button" class="scrub-toggle" aria-pressed="false">Film abspielen</button></div></div></div>
 <div class="film-stage"><video data-story-video src="metamorphosis.mp4" controls muted playsinline preload="auto" aria-label="Originalfilm Metamorphosis"></video><div class="media-error" role="status">Der Originalfilm konnte hier nicht geladen werden.<a href="metamorphosis.mp4">Film direkt öffnen ↗</a></div></div>
