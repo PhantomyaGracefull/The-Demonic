@@ -67,13 +67,29 @@ footer{padding:32px var(--gutter);display:flex;justify-content:space-between;ali
 .scroll-track[data-scroll-enabled="true"]>.hero{position:relative;top:0;height:auto;min-height:0;overflow:visible}
 .scroll-track[data-scroll-enabled="true"] .film-stage video{height:auto;max-height:75svh;min-height:0}
 }
+/* Compact literary interlude beside the original film. */
+#metamorphosis-title{font-size:clamp(35px,3.65vw,60px)}
+#metamorphosis .intro{margin-bottom:20px}
+.story-quote{margin:0;max-width:36ch;padding-left:13px;border-left:1px solid var(--accent)}
+.story-quote blockquote{margin:0 0 7px;font:italic 17px/1.45 Georgia,serif;color:#f0eee7}
+.story-quote figcaption{font-size:11px;line-height:1.4;color:var(--accent)}
+.story-quote a{text-decoration:underline;text-underline-offset:2px}
+#metamorphosis .scrub-ui{margin-top:22px}
+@media(min-width:761px) and (max-height:820px){#metamorphosis .hero-copy{padding-block:20px}#metamorphosis .kicker{margin-bottom:14px}#metamorphosis .intro{margin-bottom:14px}#metamorphosis .scrub-ui{margin-top:16px}}
+@media(max-width:760px){#metamorphosis-title{font-size:clamp(29px,7vw,43px)}#metamorphosis .intro{margin-bottom:8px}.story-quote blockquote{font-size:13px;line-height:1.35;margin-bottom:3px}.story-quote figcaption{font-size:10px}#metamorphosis .scrub-ui{margin-top:10px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
-<header><a class="logo" href="#main" aria-label="Mindstream Start">MINDSTREAM</a><button type="button" class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menü <span aria-hidden="true">☰</span></button><nav class="navigation" id="navigation" aria-label="Hauptnavigation"><a href="#stories">Stories</a><a href="#mindspace">Mindspace</a><a href="#archiv">Archiv</a><a href="#mindsource">Mindsource</a></nav></header>
+<header><a class="logo" href="#main" aria-label="Mindstream Start">MINDSTREAM</a><button type="button" class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menü <span aria-hidden="true">☰</span></button><nav class="navigation" id="navigation" aria-label="Hauptnavigation"><a href="#metamorphosis">Stories</a><a href="#mindspace">Mindspace</a><a href="#archiv">Archiv</a><a href="#mindsource">Mindsource</a></nav></header>
 <main id="main">
 <!-- STORY-VORLAGE: Für jeden neuen Film den vollständigen section[data-scroll-story]-Block mit eigener ID, Datum, Titel, kurzer Geschichte und video[data-story-video] ergänzen. src muss auf dessen Originalfilm zeigen. Die Scroll-Steuerung wird je Abschnitt automatisch eingerichtet. -->
+<section class="scroll-track" id="metamorphosis" data-scroll-story data-chapters="Scan|Analyse|Aktivierung|Kontrollverlust" aria-label="Scroll-Filmgeschichte Metamorphosis"><article class="hero" aria-labelledby="metamorphosis-title">
+<div class="hero-copy"><p class="kicker"><time datetime="2026-12-21">21. Dezember 2026</time> · Filmgeschichte</p><h1 id="metamorphosis-title">Metamorphosis.</h1><p class="intro">Im White Room lässt die Projektion Phenya und Marlow ihre eigenen Körper neu entwerfen. Doch die perfekten Doppelgänger fallen zusammen wie Marionetten, deren Fäden durchschnitten wurden. Die beiden wenden sich ab.</p>
+<figure class="story-quote"><blockquote lang="fr">« Je hais le mouvement qui déplace les lignes »</blockquote><figcaption>Charles Baudelaire · <a href="https://fr.wikisource.org/wiki/Les_Fleurs_du_mal/1861/La_Beaut%C3%A9" target="_blank" rel="noopener noreferrer">La Beauté</a> (1861)</figcaption></figure>
+<div class="scrub-ui" hidden><p class="scrub-help"><span>Scrollen, um den Film zu steuern</span><span class="scrub-percent" aria-hidden="true">0 %</span></p><progress class="scrub-progress" max="100" value="0" aria-label="Filmfortschritt"></progress><div class="scrub-controls"><span class="scrub-chapter" aria-hidden="true">Scan</span><button type="button" class="scrub-toggle" aria-pressed="false">Film abspielen</button></div></div></div>
+<div class="film-stage"><video data-story-video src="metamorphosis.mp4" controls muted playsinline preload="auto" aria-label="Originalfilm Metamorphosis"></video><div class="media-error" role="status">Der Originalfilm konnte hier nicht geladen werden.<a href="metamorphosis.mp4">Film direkt öffnen ↗</a></div></div>
+</article></section>
 <section class="scroll-track" id="stories" data-scroll-story aria-label="Scroll-Filmgeschichte Social Engineering"><article class="hero" aria-labelledby="story-title">
 <div class="hero-copy"><p class="kicker"><time datetime="2026-12-11">11. Dezember 2026</time> · Filmgeschichte</p><h1 id="story-title">Social<br>Engineering.</h1><p class="intro">Phenya und Marlow im Empörungskreislauf. Eine Geschichte über Manipulation, Aufmerksamkeit und die Frage, wer eigentlich die Kontrolle behält.</p><a class="link" href="https://phantomyagracefull.github.io/MindSource/ausgabe-005.html">Begleitenden Artikel lesen <span aria-hidden="true">↗</span></a><div class="scrub-ui" hidden><p class="scrub-help"><span>Scrollen, um den Film zu steuern</span><span class="scrub-percent" aria-hidden="true">0 %</span></p><progress class="scrub-progress" max="100" value="0" aria-label="Filmfortschritt"></progress><div class="scrub-controls"><span class="scrub-chapter" aria-hidden="true">Aufmerksamkeit</span><button type="button" class="scrub-toggle" aria-pressed="false">Film abspielen</button></div></div></div>
 <div class="film-stage"><video data-story-video src="SE.mp4" controls muted playsinline preload="auto" aria-label="Originalfilm Social Engineering"></video><div class="media-error" role="status">Der Originalfilm konnte hier nicht geladen werden.<a href="SE.mp4">Film direkt öffnen ↗</a></div></div>
@@ -104,7 +120,7 @@ const scrollStories=[...document.querySelectorAll('[data-scroll-story]')].map(tr
  const help=track.querySelector('.scrub-help span');
  const progress=track.querySelector('.scrub-progress'),percent=track.querySelector('.scrub-percent'),chapter=track.querySelector('.scrub-chapter');
  let mode='scroll',enabled=false,frame=0,broken=false;
- const labels=['Aufmerksamkeit','Empörung','Kontrolle'];
+ const labels=(track.dataset.chapters||'Aufmerksamkeit|Empörung|Kontrolle').split('|');
  function update(){
   frame=0;
   if(!enabled)return;
