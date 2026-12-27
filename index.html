@@ -23,9 +23,12 @@ main{padding-block:26px}.console{display:grid;grid-template-columns:minmax(0,1fr
 @keyframes tune{0%{opacity:.55}100%{opacity:1}}.tune{animation:tune .2s ease-out}@media(prefers-reduced-motion:reduce){.tune{animation:none}}
 
 .screen.video-mode{background:#050707;display:grid;place-items:center}.screen.video-mode:before,.screen.video-mode:after{display:none}.screen video{height:100%;width:100%;object-fit:contain;position:absolute;inset:0}.screen.video-mode .caption{display:none}.screen video[hidden],.screen img[hidden]{display:none}.story-source{color:var(--cyan)}
+
+.suspenders-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(20px,4vw,50px);margin:0 0 26px;background:#141817;border:1px solid var(--line);border-radius:11px}.suspenders-feature h2{font:clamp(2rem,4vw,4.4rem)/1.08 Georgia,serif;text-wrap:balance;margin:0 0 .45em}.suspenders-feature p{color:var(--muted);margin:0}.suspenders-feature img{display:block;width:100%;height:auto;max-height:76svh;object-fit:contain}.suspenders-feature a{color:var(--cyan);text-decoration:none}.suspenders-feature a:hover{text-decoration:underline}@media(max-width:720px){.suspenders-feature{grid-template-columns:1fr}.suspenders-feature img{max-height:none;max-width:480px;margin:auto}}
 </style>
 <header><span class="brand">MINDSTREAM</span><button id="mode">Räume erkunden</button></header>
 <main>
+<section class="suspenders-feature" id="suspenders-without-borders" aria-labelledby="suspenders-heading"><div><h2 id="suspenders-heading" lang="en">Suspenders Without Borders – 2026</h2><p lang="fr">Hommage à Joséphine Baker.</p></div><img src="suspenders-without-borders-2026.webp" width="941" height="1672" alt="Phenya grinst mit Zigarette im Bastrock und Lederhosenträgern. Marlow fasst sich daneben mit einer behandschuhten Hand an den Kopf."></section>
 <section class="console" aria-label="Mindstream-Fernseher">
 <div class="screen" id="screen"><img id="image" alt=""><video id="story-video" controls playsinline preload="metadata" hidden aria-label="MINDSTREAM – Social Engineering"></video><div class="caption"><h1 id="title" aria-live="polite"></h1><p id="caption"></p></div></div>
 <div class="panel"><div class="display" id="display" aria-live="polite"></div><div class="controls" id="controls"></div><button class="primary" id="primary"></button></div>
